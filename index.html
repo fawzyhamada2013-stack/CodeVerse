@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeVerse - المنصة التعليمية الكبرى</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="navbar" class="navbar">
+        <div class="nav-brand" onclick="goToPage('page-tracks')">CodeVerse 🌌</div>
+        <button class="nav-btn" onclick="openCertificatesHub()">لوحة الشهادات 🏆</button>
+    </div>
+
+    <div id="page-main" class="page active">
+        <h1>مرحباً بك في <span>CodeVerse</span></h1>
+        <p>المنصة الاحترافية الشاملة لتعلم اللغات البرمجية وتقنيات الويب عبر 11 مستوى متدرجاً لكل لغة مع نظام الشرح المسبق والاختبارات الحقيقية.</p>
+        <button class="btn" onclick="goToPage('page-login')">ابدأ الرحلة الآن</button>
+    </div>
+
+    <div id="page-login" class="page">
+        <h1>سجل حسابك التعليمي</h1>
+        <p>يرجى كتابة اسمك الثلاثي لتخصيصه في لوحة الشهادات المتاحة عند النجاح.</p>
+        <input type="text" id="username-input" placeholder="أدخل اسمك الثلاثي هنا...">
+        <button class="btn" onclick="saveUserAndContinue()">تأكيد الدخول</button>
+    </div>
+
+    <div id="page-tracks" class="page">
+        <h1>اختر مسارك التعليمي 🚀</h1>
+        <p id="welcome-message"></p>
+        <div class="tracks-container">
+            <div class="track-card" onclick="selectTrack('python')">
+                <h2>Python 🐍</h2>
+                <p>11 مستوى كاملاً من الأساسيات وحتى هندسة البرمجيات (مسار معرفي بدون شهادة).</p>
+            </div>
+            <div class="track-card" onclick="selectTrack('java')">
+                <h2>Java ☕</h2>
+                <p>11 مستوى معتمداً لاحتراف لغة جافا وبناء الأنظمة (مسار معتمد بشهادة).</p>
+            </div>
+        </div>
+        <div class="tracks-container" style="margin-top: 20px;">
+            <div class="track-card" onclick="selectTrack('html')">
+                <h2>HTML 🌐</h2>
+                <p>11 مستوى لإتقان هيكلة صفحات الويب بالكامل (مسار معتمد بشهادة).</p>
+            </div>
+            <div class="track-card" onclick="selectTrack('css')">
+                <h2>CSS 🎨</h2>
+                <p>11 مستوى لاحتراف التصميم، الألوان، والتنسيقات البصرية (مسار معتمد بشهادة).</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-levels" class="page">
+        <h1 id="track-title">المستويات المتاحة</h1>
+        <p>اختر المستوى لبدء القراءة والشرح أولاً ثم الانتقال للاختبار:</p>
+        <div class="levels-grid" id="levels-buttons-container"></div>
+        <button class="btn btn-secondary" onclick="goToPage('page-tracks')">العودة للمسارات</button>
+    </div>
+
+    <div id="page-level-study" class="page">
+        <h1 id="study-level-header">صفحة الشرح المعرفي</h1>
+        <div class="content-box" style="text-align: right; border-right: 5px solid #a855f7;">
+            <div id="study-text-container" style="font-size: 1.1rem; line-height: 1.9; color: #e2e8f0;"></div>
+        </div>
+        <button class="btn" style="background-color: #a855f7; color: #fff;" onclick="finishStudyAndStartQuiz()">اكتمل القراءة و ابدأ الاختبار 📝</button>
+    </div>
+
+    <div id="page-level-quiz" class="page">
+        <h1 id="quiz-level-header">اختبار المستوى</h1>
+        <div class="quiz-status-bar">
+            <span id="quiz-progress-text" class="quiz-progress"></span>
+            <span id="quiz-errors-text" style="color: #ef4444; font-weight: bold; margin-right: 20px;"> الأخطاء: 0 / 10</span>
+        </div>
+        <div class="content-box">
+            <p id="quiz-question-text" style="font-size: 1.2rem; font-weight: bold; margin-bottom: 20px;"></p>
+            <div id="quiz-options-container"></div>
+            <div id="quiz-feedback" class="feedback"></div>
+        </div>
+        <button id="quiz-next-btn" class="btn" style="display: none;" onclick="nextQuizQuestion()">السؤال التالي ➡️</button>
+    </div>
+
+    <div id="page-certificate-display" class="page">
+        <h1>إنجاز تقني مبهر! 🎉</h1>
+        <p>لقد اجتزت التحدي الأكبر والمستوى الأخير بنجاح، إليك وثيقة التفوق المعتمدة:</p>
+        
+        <div class="certificate-view" id="certificate-print-area">
+            <div class="stars-container">⭐⭐⭐⭐⭐</div>
+            <h2>CodeVerse Platform</h2>
+            <p class="cert-type">شهادة إتمام المسار البرمجي الاحترافي</p>
+            <p>تشهد إدارة منصة كود فيرس العالمية بأن المبرمج:</p>
+            <div class="cert-name" id="cert-recipient-name"></div>
+            <p id="cert-description"></p>
+            <div class="stars-container">⭐⭐⭐⭐⭐</div>
+            <p class="cert-footer">وثيقة نجاح رقمية معتمدة من منصة CodeVerse التعليمية</p>
+        </div>
+
+        <button class="btn" style="background-color: #4ade80;" onclick="window.print()">طباعة وحفظ الشهادة 💾</button>
+        <button class="btn" onclick="goToPage('page-levels')">العودة للمستويات</button>
+    </div>
+
+    <div id="page-certificates-hub" class="page">
+        <h1>🏆 لوحة ومستودع الشهادات الموثقة</h1>
+        <p>هنا تجد كافة الشهادات المعتمدة التي قمت بفتحها بعد إتمام ليفل 11 بنجاح وبأقل من 10 أخطاء:</p>
+        <div class="hub-grid" id="hub-items-grid"></div>
+        <button class="btn" onclick="goToPage('page-tracks')">العودة للمسارات</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
